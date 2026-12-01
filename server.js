@@ -33,7 +33,7 @@ const servidor = http.createServer(async (req, res) => {
       }, 200, headers);
     }
 
-    if ((req.method === 'GET' || req.method === 'HEAD') && pathname.startsWith('/p/')) return await tunel.atender(req, res, pathname, headers);
+    if ((req.method === 'GET' || req.method === 'HEAD' || req.method === 'POST') && pathname.startsWith('/p/')) return await tunel.atender(req, res, pathname, headers);
 
     if (req.method === 'POST') return await mcp.atender(req, res);
 
